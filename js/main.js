@@ -82,4 +82,39 @@
 
   UI.updateIdleWallet();
   UI.showScreen('idle');
+
+  // Background music — browsers require a user gesture before audio can play,
+  // so we try immediately and fall back to the first interaction if blocked.
+  const bgMusic = new Audio('assets/audio/tavern_music.mp3');
+  bgMusic.loop   = true;
+  bgMusic.volume = 0.5;
+
+  bgMusic.play().catch(() => {
+    const unlock = () => {
+      bgMusic.play();
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+    document.addEventListener('click', unlock);
+    document.addEventListener('keydown', unlock);
+  });
+
+  // Expose globally so other modules can adjust playback rate
+  window.BgMusic = bgMusic;
+
+  // Smooth volume fade — cancels any in-progress fade before starting a new one
+  let _fadeTick = null;
+  window.fadeBgMusic = function(targetVolume, durationMs) {
+    if (_fadeTick) clearInterval(_fadeTick);
+    const startVolume = bgMusic.volume;
+    const steps       = 30;
+    const interval    = durationMs / steps;
+    const delta       = (targetVolume - startVolume) / steps;
+    let   step        = 0;
+    _fadeTick = setInterval(() => {
+      step++;
+      bgMusic.volume = Math.min(1, Math.max(0, startVolume + delta * step));
+      if (step >= steps) clearInterval(_fadeTick);
+    }, interval);
+  };
 })();

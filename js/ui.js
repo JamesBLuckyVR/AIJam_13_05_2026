@@ -80,6 +80,7 @@ const UI = (() => {
   // ── Deal animation ────────────────────────────────────────────────────────
 
   function animateCardDeal(deckId, areaId, cb) {
+    new Audio('assets/audio/card_draw_1.mp3').play().catch(() => {});
     const deckCardsEl = document.querySelector(`#${deckId} .deck-cards`);
     const areaEl = document.getElementById(areaId);
     const flyingCard = document.getElementById('flying-card');
@@ -182,6 +183,8 @@ const UI = (() => {
     document.getElementById('win-wallet').textContent   = fmt(GameState.wallet);
     setRebetInfo('win-rebet-info');
     showScreen('win');
+    if (window.fadeBgMusic) fadeBgMusic(0, 1200);
+    new Audio('assets/audio/victoryquack.mp3').play().catch(() => {});
   }
 
   function showLossScreen(bet) {
@@ -189,6 +192,8 @@ const UI = (() => {
     document.getElementById('loss-wallet').textContent  = fmt(GameState.wallet);
     setRebetInfo('loss-rebet-info');
     showScreen('loss');
+    if (window.fadeBgMusic) fadeBgMusic(0, 1200);
+    new Audio('assets/audio/defeatquack.mp3').play().catch(() => {});
   }
 
   // ── Notification banner ───────────────────────────────────────────────────
@@ -211,7 +216,7 @@ const UI = (() => {
     setTimeout(() => {
       overlay.classList.remove('visible');
       if (cb) cb();
-    }, 1600);
+    }, 2500);
   }
 
   return {

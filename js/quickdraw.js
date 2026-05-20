@@ -64,8 +64,11 @@ const QuickDraw = (() => {
     }
 
     if (card.type === 'sidequest') {
-      // Quick draw skips side quests — treat as continue
-      UI.showNotice('Side Quest skipped in Quick Draw mode!', 'info');
+      // Pause quick draw and enter the side quest; drawNext() resumes on return
+      stop();
+      UI.showNotice('A Side Quest appears!', 'info');
+      setTimeout(() => SideQuest.start(), 600);
+      return;
     }
 
     _timeout = setTimeout(() => {
@@ -75,5 +78,14 @@ const QuickDraw = (() => {
     }, GameState.config.quickDraw.cardRevealDelayMs);
   }
 
-  return { start, stop };
+  function resume() {
+    _running = true;
+    drawNext();
+  }
+
+  function hasRemaining() {
+    return _remaining > 0;
+  }
+
+  return { start, stop, resume, hasRemaining };
 })();

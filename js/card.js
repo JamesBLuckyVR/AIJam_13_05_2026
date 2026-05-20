@@ -130,13 +130,30 @@ const Card = (() => {
 
     drawSprite(ctx, cardData, spriteX, spriteY, spriteSize, spriteSize);
 
-    // ── Card name at bottom ──
-    const nameY = spriteY + spriteSize + 12;
+    // ── Card name banner below sprite ──
+    const bannerPad = 8;
+    const bannerH   = 52;
+    const bannerX   = margin;
+    const bannerY   = spriteY + spriteSize + bannerPad;
+    const bannerW   = spriteSize;
+
+    // Tannish brown fill
+    roundedRect(ctx, bannerX, bannerY, bannerW, bannerH, 6);
+    ctx.fillStyle = '#c8a87e';
+    ctx.fill();
+
+    // Subtle inner border
+    roundedRect(ctx, bannerX, bannerY, bannerW, bannerH, 6);
+    ctx.strokeStyle = '#8b6028';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Name text centered in banner
     ctx.font = 'italic 30px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillStyle = '#5a3e1a';
-    ctx.fillText(cardData.name || '', W / 2, nameY);
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#3a1e00';
+    ctx.fillText(cardData.name || '', W / 2, bannerY + bannerH / 2);
   }
 
   function drawSprite(ctx, cardData, x, y, w, h) {
@@ -506,6 +523,7 @@ const Card = (() => {
     }
 
     function snapReveal(fromProgress) {
+      new Audio('assets/audio/card_draw_2.mp3').play().catch(() => {});
       animatePeel(ctx, frontCanvas, fromProgress, 1, foldDirection, cfg.flipAnimationMs, () => {
         isRevealed = true;
         removeListeners();
@@ -534,6 +552,7 @@ const Card = (() => {
     // Expose flip() for the Flip button and Quick Draw
     canvas._flip = function(quick) {
       if (isRevealed) return;
+      new Audio('assets/audio/card_draw_2.mp3').play().catch(() => {});
       const dur = quick ? cfg.quickFlipAnimationMs : cfg.flipAnimationMs;
       foldDirection = 'top';
       animatePeel(ctx, frontCanvas, dragProgress, 1, foldDirection, dur, () => {

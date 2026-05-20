@@ -117,6 +117,7 @@ const Game = (() => {
     UI.clearCardArea('sq-card-area');
     UI.showScreen('idle');
     UI.updateIdleWallet();
+    if (window.fadeBgMusic) fadeBgMusic(0.5, 1200);
   }
 
   // ── Rebet ─────────────────────────────────────────────────────────────────
@@ -139,6 +140,7 @@ const Game = (() => {
       if (qdInput) qdInput.value = qdCount;
     }
 
+    if (window.fadeBgMusic) fadeBgMusic(0.5, 1200);
     startRound(isQD);
   }
 

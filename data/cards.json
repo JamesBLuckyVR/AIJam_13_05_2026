@@ -1,0 +1,33 @@
+{
+  "positive": [
+    { "id": "p_scroll",   "name": "Ancient Scroll",   "multiplier": 1.5 },
+    { "id": "p_potion",   "name": "Healing Potion",    "multiplier": 1.5 },
+    { "id": "p_coin",     "name": "Gold Coin",         "multiplier": 1.5 },
+    { "id": "p_map",      "name": "Treasure Map",      "multiplier": 2.0 },
+    { "id": "p_gem",      "name": "Enchanted Gem",     "multiplier": 2.0 },
+    { "id": "p_shield",   "name": "Silver Shield",     "multiplier": 2.5 },
+    { "id": "p_chest",    "name": "Gold Chest",        "multiplier": 2.5 },
+    { "id": "p_sword",    "name": "Hero's Blade",      "multiplier": 3.0 },
+    { "id": "p_ring",     "name": "Magic Ring",        "multiplier": 3.0 },
+    { "id": "p_dragon",   "name": "Dragon's Hoard",    "multiplier": 5.0 }
+  ],
+  "negative": [
+    { "id": "n_goblin",   "name": "Goblin Ambush"   },
+    { "id": "n_trap",     "name": "Dungeon Trap"    },
+    { "id": "n_curse",    "name": "Dark Curse"      },
+    { "id": "n_bandit",   "name": "Bandit Attack"   },
+    { "id": "n_mimic",    "name": "Mimic Chest"     },
+    { "id": "n_wraith",   "name": "Wraith's Touch"  },
+    { "id": "n_pitfall",  "name": "Pitfall"         }
+  ],
+  "sidequest": [
+    { "id": "sq_portal",  "name": "Mysterious Portal" },
+    { "id": "sq_map",     "name": "Hidden Path"       },
+    { "id": "sq_shrine",  "name": "Ancient Shrine"    }
+  ],
+  "sprites": {
+    "positive":  [],
+    "negative":  [],
+    "sidequest": []
+  }
+}

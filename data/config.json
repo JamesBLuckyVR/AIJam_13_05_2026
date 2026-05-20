@@ -1,0 +1,36 @@
+{
+  "wallet": {
+    "startingAmount": 1000,
+    "minBet": 1,
+    "maxBet": null
+  },
+  "mainDeck": {
+    "totalCards": 100,
+    "positiveCount": 40,
+    "negativeCount": 55,
+    "sideQuestCount": 5
+  },
+  "sideQuestDeck": {
+    "totalCards": 10,
+    "positiveChance": 0.5
+  },
+  "positiveDistribution": [
+    { "multiplier": 1.5, "count": 20 },
+    { "multiplier": 2.0, "count": 10 },
+    { "multiplier": 2.5, "count": 6  },
+    { "multiplier": 3.0, "count": 3  },
+    { "multiplier": 5.0, "count": 1  }
+  ],
+  "quickDraw": {
+    "defaultDrawCount": 5,
+    "minDrawCount": 1,
+    "maxDrawCount": 30,
+    "cardRevealDelayMs": 1000
+  },
+  "card": {
+    "flipThresholdPercent": 0.5,
+    "flipAnimationMs": 500,
+    "quickFlipAnimationMs": 200,
+    "postRevealDelayMs": 1200
+  }
+}

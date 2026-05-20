@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(New-Item -ItemType Directory -Force -Path css, js, data, \".github/workflows\", \"assets/sprites/positive\", \"assets/sprites/negative\", \"assets/sprites/sidequest\")",
+      "Bash(Out-Null)",
+      "Bash(Write-Output \"Directories created\")",
+      "PowerShell(Add-Type -AssemblyName System.Drawing; $img = [System.Drawing.Image]::FromFile\\(\"c:\\\\Repositories\\\\AIJam_13_05_2026\\\\assets\\\\sprites\\\\general\\\\table_top.png\"\\); \"$\\($img.Width\\) x $\\($img.Height\\)\"; $img.Dispose\\(\\))"
+    ]
+  }
+}

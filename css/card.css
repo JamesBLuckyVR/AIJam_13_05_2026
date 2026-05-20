@@ -1,0 +1,106 @@
+/* ── Card canvas ───────────────────────────────────────────────────────── */
+.card-canvas {
+  display: block;
+  width: 252px;    /* display size; native canvas is 280×400 */
+  height: 360px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 16px rgba(201,162,39,0.2);
+  cursor: grab;
+  will-change: transform, opacity;
+}
+
+.card-canvas:active {
+  cursor: grabbing;
+}
+
+/* ── Card area container ───────────────────────────────────────────────── */
+.card-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 252px;
+  min-height: 384px;
+  position: relative;
+}
+
+/* ── Deck visual (stacked cards on right panel) ────────────────────────── */
+.deck-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 24px;
+}
+
+.deck-cards {
+  position: relative;
+  width: 252px;
+  height: 360px;
+}
+
+.deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: url('../assets/sprites/general/card_back_2.png') center/cover no-repeat;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  transition: opacity 0.4s ease;
+}
+
+.deck-card-3 { transform: translate(-6px, -6px); }
+.deck-card-2 { transform: translate(-3px, -3px); }
+.deck-card-1 { transform: translate(0, 0); }
+
+.deck-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.deck-count {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.deck-label-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.deck-title {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* ── Flying card (deal animation) ─────────────────────────────────────── */
+#flying-card {
+  position: fixed;
+  display: none;
+  border-radius: 10px;
+  background: url('../assets/sprites/general/card_back_2.png') center/cover no-repeat;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  pointer-events: none;
+  z-index: 1000;
+  will-change: left, top;
+}
+
+/* ── Responsive card size ──────────────────────────────────────────────── */
+@media (max-height: 700px) {
+  .card-canvas              { width: 202px; height: 288px; }
+  .card-area                { width: 202px; min-height: 312px; }
+  .deck-cards               { width: 202px; height: 288px; }
+}
+
+@media (max-width: 560px) {
+  .card-canvas              { width: 210px; height: 300px; }
+  .card-area                { width: 210px; }
+  .deck-cards               { width: 210px; height: 300px; }
+}

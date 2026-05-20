@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quest! — by Lucky Logic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/card.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+</head>
+<body>
+<div id="bg-bonus"></div>
+
+<div id="app">
+
+  <!-- ══ IDLE SCREEN ══════════════════════════════════════════════════════ -->
+  <div id="screen-idle" class="screen">
+    <img src="assets/sprites/brand/lucky_logic.png" class="brand-logo" alt="Lucky Logic" />
+
+    <header class="title-header">
+      <img src="assets/sprites/brand/quest_title.png" class="quest-title-img" alt="Quest!" />
+    </header>
+
+    <main class="idle-main">
+      <!-- Wallet -->
+      <div class="wallet-panel">
+        <span class="wallet-label">Wallet</span>
+        <span class="wallet-amount" id="idle-wallet">$0.00</span>
+        <button class="btn-wallet-reset" id="btn-wallet-reset" title="Reset wallet">↺</button>
+      </div>
+
+      <!-- Bet entry -->
+      <div class="bet-panel panel">
+        <span class="panel-label">Your Wager</span>
+        <div class="bet-input-row">
+          <span class="currency">$</span>
+          <input type="number" id="bet-input" class="bet-input" min="1" value="10" placeholder="0" />
+        </div>
+        <div class="bet-quick">
+          <button class="btn-quick-bet" data-amount="10">$10</button>
+          <button class="btn-quick-bet" data-amount="25">$25</button>
+          <button class="btn-quick-bet" data-amount="50">$50</button>
+          <button class="btn-quick-bet" data-amount="100">$100</button>
+          <button class="btn-quick-bet btn-all-in" data-amount="all">ALL IN</button>
+        </div>
+      </div>
+
+      <!-- Quick Draw settings -->
+      <div class="quickdraw-panel panel">
+        <span class="panel-label">Quick Quest! — auto cards</span>
+        <div class="quickdraw-input-row">
+          <button class="btn-adjust" id="qd-decrease">−</button>
+          <input type="number" id="quickdraw-count" class="quickdraw-input" min="1" max="30" value="5" />
+          <button class="btn-adjust" id="qd-increase">+</button>
+        </div>
+      </div>
+
+      <!-- Start buttons -->
+      <div class="start-buttons">
+        <button class="btn-quest" id="btn-quest">Quest!</button>
+        <button class="btn-quickdraw" id="btn-quickdraw">⚡ Quick Quest!</button>
+      </div>
+
+      <div id="no-funds-msg">Your wallet is empty — reload the page to reset.</div>
+    </main>
+
+    <div class="presenter-block">
+      <span class="presenter-text">Presented by</span>
+      <img src="assets/sprites/brand/VI_Title.png" class="presenter-logo" alt="Vegas Infinite" />
+    </div>
+  </div>
+
+  <!-- ══ GAME SCREEN ═══════════════════════════════════════════════════════ -->
+  <div id="screen-game" class="screen">
+    <!-- HUD bar -->
+    <div class="game-hud">
+      <div class="hud-item">
+        <span class="hud-label">Wallet</span>
+        <span class="hud-value" id="hud-wallet">$0.00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Bet</span>
+        <span class="hud-value" id="hud-bet">$0.00</span>
+      </div>
+      <div class="hud-item hud-earnings">
+        <span class="hud-label">Earnings</span>
+        <span class="hud-value" id="hud-earnings">$0.00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Cards Left</span>
+        <span class="hud-value" id="hud-deck-count">100</span>
+      </div>
+    </div>
+
+    <!-- Game layout -->
+    <div class="game-layout">
+      <div class="play-space">
+        <div class="cards-row">
+          <!-- Card zone: drawn card + buttons stacked below it -->
+          <div class="card-zone">
+            <div id="card-area" class="card-area"></div>
+            <div id="card-actions" class="card-actions hidden">
+              <button class="btn-flip"    id="btn-flip">Flip Card</button>
+              <button class="btn-cashout" id="btn-cashout">Turn In Quest</button>
+            </div>
+          </div>
+          <!-- Deck visual aligned to the same top as the drawn card -->
+          <div class="deck-visual" id="deck-visual">
+            <div class="deck-cards">
+              <div class="deck-card deck-card-3"></div>
+              <div class="deck-card deck-card-2"></div>
+              <div class="deck-card deck-card-1"></div>
+            </div>
+            <div class="deck-info">
+              <span class="deck-count" id="deck-count">100</span>
+              <span class="deck-label-text">ADVENTURES REMAIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">Main Quest</div>
+  </div>
+
+  <!-- ══ SIDE QUEST SCREEN ═════════════════════════════════════════════════ -->
+  <div id="screen-sidequest" class="screen">
+    <div class="sidequest-header">
+      <h2>⚔ Side Quest!</h2>
+      <div class="sq-earnings-display">
+        Quest Bonus: <span id="sq-earnings">$0.00</span>
+      </div>
+    </div>
+
+    <div class="game-layout">
+      <div class="play-space">
+        <div class="cards-row">
+          <div class="card-zone">
+            <div id="sq-card-area" class="card-area"></div>
+            <div id="sq-card-actions" class="card-actions hidden">
+              <button class="btn-flip"           id="btn-sq-flip">Flip Card</button>
+              <button class="btn-complete-quest" id="btn-complete-quest">Turn In Side Quest</button>
+            </div>
+          </div>
+          <div class="deck-visual" id="sq-deck-visual">
+            <div class="deck-cards">
+              <div class="deck-card deck-card-3"></div>
+              <div class="deck-card deck-card-2"></div>
+              <div class="deck-card deck-card-1"></div>
+            </div>
+            <div class="deck-info">
+              <span class="deck-count" id="sq-deck-count">10</span>
+              <span class="deck-label-text">ADVENTURES REMAIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">Side Quest</div>
+  </div>
+
+  <!-- ══ WIN SCREEN ════════════════════════════════════════════════════════ -->
+  <div id="screen-win" class="screen result-screen">
+    <div class="result-content">
+      <div class="result-card-image win-card-image">
+        <img src="assets/sprites/general/victory.png" alt="Victory" />
+      </div>
+      <h2 class="result-title win-title">Victory!</h2>
+      <div class="result-stats">
+        <div class="stat-row">
+          <span class="stat-label">Wager</span>
+          <span class="stat-value" id="win-bet">$0.00</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Quest Reward</span>
+          <span class="stat-value" id="win-earnings">$0.00</span>
+        </div>
+        <div class="stat-row" id="win-sq-row" style="display:none">
+          <span class="stat-label">Side Quest Bonus</span>
+          <span class="stat-value positive" id="win-sq-earnings">+$0.00</span>
+        </div>
+        <div class="stat-row stat-net">
+          <span class="stat-label">Net Gain</span>
+          <span class="stat-value positive" id="win-net">+$0.00</span>
+        </div>
+      </div>
+      <div class="result-wallet">
+        Wallet: <strong id="win-wallet">$0.00</strong>
+      </div>
+      <div class="result-buttons">
+        <button class="btn-play-again" id="btn-play-again">Play Again</button>
+        <div class="rebet-wrapper">
+          <button class="btn-rebet" id="win-rebet">Rebet</button>
+          <span class="rebet-info" id="win-rebet-info"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LOSS SCREEN ═══════════════════════════════════════════════════════ -->
+  <div id="screen-loss" class="screen result-screen">
+    <div class="result-content">
+      <div class="result-card-image loss-card-image">
+        <img src="assets/sprites/general/defeat.png" alt="Defeated" />
+      </div>
+      <h2 class="result-title loss-title">Defeated!</h2>
+      <div class="result-stats">
+        <div class="stat-row stat-net">
+          <span class="stat-label">Wager Lost</span>
+          <span class="stat-value negative" id="loss-bet">-$0.00</span>
+        </div>
+      </div>
+      <div class="result-wallet">
+        Wallet: <strong id="loss-wallet">$0.00</strong>
+      </div>
+      <div class="result-buttons">
+        <button class="btn-play-again" id="btn-try-again">Try Again</button>
+        <div class="rebet-wrapper">
+          <button class="btn-rebet" id="loss-rebet">Rebet</button>
+          <span class="rebet-info" id="loss-rebet-info"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /#app -->
+
+<!-- Flying card — animated deal element, lives outside #app to avoid stacking context issues -->
+<div id="flying-card"></div>
+
+<!-- Notice banner (fixed overlay) -->
+<div id="notice-banner" class="notice-banner"></div>
+
+<!-- Side Quest entry flash -->
+<div id="sidequest-entry-overlay">
+  <span class="sq-entry-text">⚔ Side Quest! ⚔</span>
+</div>
+
+<!-- Data files — loaded first, define QUEST_CONFIG and QUEST_CARDS globals -->
+<script src="data/config.js"></script>
+<script src="data/cards.js"></script>
+
+<!-- Game scripts (global namespace — works with file:// protocol) -->
+<script src="js/state.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/card.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/sidequest.js"></script>
+<script src="js/quickdraw.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

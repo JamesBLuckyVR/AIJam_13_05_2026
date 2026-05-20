@@ -64,6 +64,7 @@ const Game = (() => {
       const canvas = Card.create(card, () => onCardRevealed(card), () => UI.disableCashOut());
       UI.setCardArea(canvas, 'card-area', true);
       UI.showActions(true);
+      if (GameState.drawnCount === 1) UI.disableCashOut();
     });
   }
 
